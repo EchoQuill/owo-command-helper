@@ -1,0 +1,1 @@
+export { default as component } from "../../../../src/routes/(pages)/captcha/+page.svelte";

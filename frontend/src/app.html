@@ -1,0 +1,25 @@
+<!doctype html>
+<style>
+    body {
+        background: transparent !important;
+    }
+    body > div {
+        background: rgba(
+            27,
+            38,
+            54,
+            0.6
+        ); /* match your BackgroundColour alpha */
+    }
+</style>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        %sveltekit.head%
+    </head>
+    <body data-sveltekit-preload-data="hover">
+        <!--Svelete thingy injects code into here, cool.-->
+        <div style="display: contents">%sveltekit.body%</div>
+    </body>
+</html>

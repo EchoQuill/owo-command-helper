@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=owo-auto-type
+Exec=owo-auto-type
+Icon=owo-auto-type
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false

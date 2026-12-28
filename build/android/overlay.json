@@ -1,0 +1,5 @@
+{
+  "Replace": {
+    "/mnt/mintuser-home/mint-profile/Desktop/myapp/main_android.gen.go": "/mnt/mintuser-home/mint-profile/Desktop/myapp/build/android/gen/main_android.gen.go"
+  }
+}

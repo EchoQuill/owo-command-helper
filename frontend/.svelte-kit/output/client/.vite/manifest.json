@@ -1,0 +1,178 @@
+{
+  ".svelte-kit/generated/client-optimized/app.js": {
+    "file": "_app/immutable/entry/app._BCtj_EY.js",
+    "name": "entry/app",
+    "src": ".svelte-kit/generated/client-optimized/app.js",
+    "isEntry": true,
+    "imports": [
+      "_BYoUpo9G.js",
+      "_D19zJzVR.js",
+      "_CNDoECcG.js",
+      "_D7hXJlgd.js",
+      "_BI7dQb72.js"
+    ],
+    "dynamicImports": [
+      ".svelte-kit/generated/client-optimized/nodes/0.js",
+      ".svelte-kit/generated/client-optimized/nodes/1.js",
+      ".svelte-kit/generated/client-optimized/nodes/2.js",
+      ".svelte-kit/generated/client-optimized/nodes/3.js",
+      ".svelte-kit/generated/shared/error-template.js"
+    ]
+  },
+  ".svelte-kit/generated/client-optimized/nodes/0.js": {
+    "file": "_app/immutable/nodes/0.BfveV3Il.js",
+    "name": "nodes/0",
+    "src": ".svelte-kit/generated/client-optimized/nodes/0.js",
+    "isEntry": true,
+    "isDynamicEntry": true,
+    "imports": [
+      "_CNDoECcG.js",
+      "_D7hXJlgd.js",
+      "_BYoUpo9G.js",
+      "_D19zJzVR.js",
+      "_BI7dQb72.js",
+      "_DzXznOVK.js",
+      "_DmnBWpo-.js",
+      "_D6BVVRwh.js"
+    ],
+    "css": [
+      "_app/immutable/assets/0.DArZ4u9b.css"
+    ],
+    "assets": [
+      "_app/immutable/assets/new.DLpEW9OM.png"
+    ]
+  },
+  ".svelte-kit/generated/client-optimized/nodes/1.js": {
+    "file": "_app/immutable/nodes/1.S-IhHoJ3.js",
+    "name": "nodes/1",
+    "src": ".svelte-kit/generated/client-optimized/nodes/1.js",
+    "isEntry": true,
+    "isDynamicEntry": true,
+    "imports": [
+      "_CNDoECcG.js",
+      "_BYoUpo9G.js",
+      "_D19zJzVR.js",
+      "_DmnBWpo-.js"
+    ]
+  },
+  ".svelte-kit/generated/client-optimized/nodes/2.js": {
+    "file": "_app/immutable/nodes/2.CZaebgII.js",
+    "name": "nodes/2",
+    "src": ".svelte-kit/generated/client-optimized/nodes/2.js",
+    "isEntry": true,
+    "isDynamicEntry": true,
+    "imports": [
+      "_CNDoECcG.js",
+      "_D7hXJlgd.js",
+      "_BYoUpo9G.js",
+      "_D19zJzVR.js",
+      "_BI7dQb72.js",
+      "_DzXznOVK.js",
+      "_D6BVVRwh.js"
+    ],
+    "assets": [
+      "_app/immutable/assets/main_logo_art.F2-QnNXG.png"
+    ]
+  },
+  ".svelte-kit/generated/client-optimized/nodes/3.js": {
+    "file": "_app/immutable/nodes/3.DgPphz02.js",
+    "name": "nodes/3",
+    "src": ".svelte-kit/generated/client-optimized/nodes/3.js",
+    "isEntry": true,
+    "isDynamicEntry": true,
+    "imports": [
+      "_CNDoECcG.js",
+      "_D6BVVRwh.js",
+      "_BYoUpo9G.js"
+    ]
+  },
+  ".svelte-kit/generated/shared/error-template.js": {
+    "file": "_app/immutable/chunks/wbPk3Yxo.js",
+    "name": "error-template",
+    "src": ".svelte-kit/generated/shared/error-template.js",
+    "isDynamicEntry": true
+  },
+  "_BI7dQb72.js": {
+    "file": "_app/immutable/chunks/BI7dQb72.js",
+    "name": "props",
+    "imports": [
+      "_BYoUpo9G.js"
+    ]
+  },
+  "_BYoUpo9G.js": {
+    "file": "_app/immutable/chunks/BYoUpo9G.js",
+    "name": "effects"
+  },
+  "_CNDoECcG.js": {
+    "file": "_app/immutable/chunks/CNDoECcG.js",
+    "name": "disclose-version",
+    "imports": [
+      "_BYoUpo9G.js"
+    ]
+  },
+  "_D19zJzVR.js": {
+    "file": "_app/immutable/chunks/D19zJzVR.js",
+    "name": "render",
+    "imports": [
+      "_BYoUpo9G.js",
+      "_CNDoECcG.js"
+    ]
+  },
+  "_D6BVVRwh.js": {
+    "file": "_app/immutable/chunks/D6BVVRwh.js",
+    "name": "index",
+    "imports": [
+      "_BYoUpo9G.js"
+    ]
+  },
+  "_D7hXJlgd.js": {
+    "file": "_app/immutable/chunks/D7hXJlgd.js",
+    "name": "index-client",
+    "imports": [
+      "_BYoUpo9G.js"
+    ]
+  },
+  "_DlxMP-1X.js": {
+    "file": "_app/immutable/chunks/DlxMP-1X.js",
+    "name": "state.svelte",
+    "imports": [
+      "_D7hXJlgd.js",
+      "_BYoUpo9G.js"
+    ]
+  },
+  "_DmnBWpo-.js": {
+    "file": "_app/immutable/chunks/DmnBWpo-.js",
+    "name": "index",
+    "imports": [
+      "_DlxMP-1X.js"
+    ]
+  },
+  "_DzXznOVK.js": {
+    "file": "_app/immutable/chunks/DzXznOVK.js",
+    "name": "cnf.svelte",
+    "imports": [
+      "_BYoUpo9G.js",
+      "_CNDoECcG.js",
+      "_D6BVVRwh.js",
+      "_BI7dQb72.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/client/entry.js": {
+    "file": "_app/immutable/entry/start.BUAX-Oqc.js",
+    "name": "entry/start",
+    "src": "node_modules/@sveltejs/kit/src/runtime/client/entry.js",
+    "isEntry": true,
+    "imports": [
+      "_BYoUpo9G.js",
+      "_DlxMP-1X.js"
+    ]
+  },
+  "src/lib/assets/main_logo_art.png": {
+    "file": "_app/immutable/assets/main_logo_art.F2-QnNXG.png",
+    "src": "src/lib/assets/main_logo_art.png"
+  },
+  "src/lib/assets/new.png": {
+    "file": "_app/immutable/assets/new.DLpEW9OM.png",
+    "src": "src/lib/assets/new.png"
+  }
+}

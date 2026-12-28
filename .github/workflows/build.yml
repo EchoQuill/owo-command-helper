@@ -1,0 +1,59 @@
+name: Release Builds
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  APP_NAME: owo-command-helper # Must match the binary name generated in bin/
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            wails_os: linux
+            ext: ''
+          - os: windows-latest
+            wails_os: windows
+            ext: '.exe'
+          - os: macos-latest
+            wails_os: darwin
+            ext: ''
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@latest
+
+      - name: Build binary
+        run: wails3 task ${{ matrix.wails_os }}:build
+
+      - name: Rename binary for release
+        shell: bash
+        run: mv "bin/${{ env.APP_NAME }}${{ matrix.ext }}" "bin/${{ env.APP_NAME }}-${{ matrix.wails_os }}${{ matrix.ext }}"
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: bin/${{ env.APP_NAME }}-${{ matrix.wails_os }}${{ matrix.ext }}
