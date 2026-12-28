@@ -37,7 +37,7 @@ func main() {
 	// 'Mac' options tailor the application when running an macOS.
 	owoservice := &OwOService{}
 	app := application.New(application.Options{
-		Name:        "owo-auto-type",
+		Name:        "owo-command-helper",
 		Description: "A demo of using raw HTML & CSS",
 		Services: []application.Service{
 			application.NewService(owoservice),

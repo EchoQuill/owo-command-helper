@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=owo-auto-type
-Exec=owo-auto-type
-Icon=owo-auto-type
+Name=owo-command-helper
+Exec=owo-command-helper
+Icon=owo-command-helper
 Categories=Development;
 Terminal=false
 Keywords=wails
