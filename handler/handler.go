@@ -80,7 +80,12 @@ func (in *Instance) StartCommands() {
 
 func getCommandName(commandId string) string {
 	// TASK: later we will let user customise command
-	return fmt.Sprintf("owo %s", commandId)
+	prefix := "owo "
+	if commandId == "owo" {
+		// We are sending `owo`, no need for prefix
+		prefix = ""
+	}
+	return fmt.Sprintf("%s%s", prefix, commandId)
 }
 
 func (in *Instance) QueueCommand(
