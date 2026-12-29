@@ -73,22 +73,32 @@ func DefaultConfig() Config {
 			Hunt: CommandItem{
 				Cooldown: 15,
 				Enabled:  true,
+				Priority: 1,
+				Alias:    "hunt",
 			},
 			Battle: CommandItem{
 				Cooldown: 15,
 				Enabled:  true,
+				Priority: 2,
+				Alias:    "battle",
 			},
 			Owo: CommandItem{
 				Cooldown: 10,
 				Enabled:  true,
+				Priority: 3,
+				Alias:    "owo",
 			},
 			Pray: CommandItem{
 				Cooldown: 300,
 				Enabled:  true,
+				Priority: 4,
+				Alias:    "pray",
 			},
 			Curse: CommandItem{
 				Cooldown: 300,
 				Enabled:  true,
+				Priority: 5,
+				Alias:    "curse",
 			},
 		},
 	}
@@ -112,19 +122,20 @@ func Save(cfg Config) error {
 	return os.WriteFile(path, data, 0o644)
 }
 
-func (c *Config) GetCommand(cmd string) (uint16, bool) {
+func (c *Config) GetCommand(cmd string) (uint16, bool, uint16, string) {
+	// Returns: cooldown, enabled, priority, alias
 	switch cmd {
 	case "hunt":
-		return c.Commands.Hunt.Cooldown, c.Commands.Hunt.Enabled
+		return c.Commands.Hunt.Cooldown, c.Commands.Hunt.Enabled, c.Commands.Hunt.Priority, c.Commands.Hunt.Alias
 	case "battle":
-		return c.Commands.Battle.Cooldown, c.Commands.Battle.Enabled
+		return c.Commands.Battle.Cooldown, c.Commands.Battle.Enabled, c.Commands.Battle.Priority, c.Commands.Battle.Alias
 	case "owo":
-		return c.Commands.Owo.Cooldown, c.Commands.Owo.Enabled
+		return c.Commands.Owo.Cooldown, c.Commands.Owo.Enabled, c.Commands.Owo.Priority, c.Commands.Owo.Alias
 	case "pray":
-		return c.Commands.Pray.Cooldown, c.Commands.Pray.Enabled
+		return c.Commands.Pray.Cooldown, c.Commands.Pray.Enabled, c.Commands.Pray.Priority, c.Commands.Pray.Alias
 	case "curse":
-		return c.Commands.Curse.Cooldown, c.Commands.Curse.Enabled
+		return c.Commands.Curse.Cooldown, c.Commands.Curse.Enabled, c.Commands.Curse.Priority, c.Commands.Curse.Alias
 	default:
-		return 0, false
+		return 0, false, 0, ""
 	}
 }

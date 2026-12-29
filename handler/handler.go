@@ -11,14 +11,6 @@ import (
 	"github.com/EchoQuill/owo-command-helper/config"
 )
 
-var priorities = map[string]uint16{
-	"hunt":   1,
-	"battle": 1,
-	"owo":    2,
-	"pray":   3,
-	"curse":  4,
-}
-
 var inQueue = map[string]bool{
 	"hunt":   false,
 	"battle": false,
@@ -41,7 +33,7 @@ func (in *Instance) isLeftToQueue(cmd string) bool {
 	defer in.Lock.Unlock()
 
 	isInQueue := inQueue[cmd]
-	_, enabled := in.Config.GetCommand(cmd)
+	_, enabled, _, _ := in.Config.GetCommand(cmd)
 
 	if !isInQueue && enabled {
 		return true
@@ -60,7 +52,7 @@ func (in *Instance) StartCommands() {
 		in.Lock.Lock()
 		if in.PriorityQueue.Len() > 0 {
 			cmd := heap.Pop(in.PriorityQueue).(*Command)
-			cd, enabled := in.Config.GetCommand(cmd.CmdId)
+			cd, enabled, _, _ := in.Config.GetCommand(cmd.CmdId)
 			if enabled && cd > 0 {
 				in.Lock.Unlock()
 				in.SendAndMonitorCommand(cmd)
@@ -78,14 +70,14 @@ func (in *Instance) StartCommands() {
 	}
 }
 
-func getCommandName(commandId string) string {
+func getCommandName(commandId string, alias string) string {
 	// TASK: later we will let user customise command
 	prefix := "owo "
 	if commandId == "owo" {
 		// We are sending `owo`, no need for prefix
 		prefix = ""
 	}
-	return fmt.Sprintf("%s%s", prefix, commandId)
+	return fmt.Sprintf("%s%s", prefix, alias)
 }
 
 func (in *Instance) QueueCommand(
@@ -93,13 +85,14 @@ func (in *Instance) QueueCommand(
 	usePrefix bool) {
 
 	cmd := &Command{
-		Priority: priorities[commandId],
-		CmdName:  getCommandName(commandId),
-		CmdId:    commandId,
-		Done:     make(chan bool, 1),
+		//CmdName:  getCommandName(commandId),
+		CmdId: commandId,
+		Done:  make(chan bool, 1),
 	}
 
-	cd, enabled := in.Config.GetCommand(commandId)
+	cd, enabled, priority, alias := in.Config.GetCommand(commandId)
+	cmd.Priority = priority
+	cmd.CmdName = getCommandName(commandId, alias)
 	if cd == 0 || !enabled {
 		// If command is not enabled we return
 		return
@@ -113,7 +106,7 @@ func (in *Instance) QueueCommand(
 	go func() {
 		time.Sleep(time.Duration(cd) * time.Second)
 		in.Lock.Lock()
-		cd, enabled := in.Config.GetCommand(commandId)
+		cd, enabled, _, _ := in.Config.GetCommand(commandId)
 
 		// Ensure user does not change state in-between sleep
 		if cd > 0 && enabled {

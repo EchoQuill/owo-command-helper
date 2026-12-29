@@ -11,6 +11,8 @@ type Config struct {
 type CommandItem struct {
 	Enabled  bool   `json:"enabled"`
 	Cooldown uint16 `json:"cooldown"`
+	Priority uint16 `json:"priority"`
+	Alias    string `json:"alias"`
 }
 
 type CommandsStruct struct {

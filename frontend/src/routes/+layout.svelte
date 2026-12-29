@@ -7,7 +7,8 @@
         SunMedium,
         Moon,
         BookOpen,
-        Logs
+        Logs,
+        House
     } from "lucide-svelte";
     import { page } from "$app/state";
     import { onMount } from "svelte";
@@ -27,7 +28,8 @@
 	});
 
     const routes = [
-        { path: "#/", label: "Settings", icon: Settings },
+        { path: "#/", label: "Home", icon: House },
+        { path: "#/settings", label: "Settings", icon: Settings},
         { path: "#/about", label: "About", icon: BookOpen },
         { path: "#/logs", label: "Logs", icon: Logs},
     ];

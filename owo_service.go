@@ -71,6 +71,10 @@ func (owo *OwOService) GetKeyMap() []string {
 	return utils.OneKeyOnly
 }
 
+func (owo *OwOService) GetAlias(cmdId string) []string {
+	return utils.GetAlias(cmdId)
+}
+
 func (owo *OwOService) UpdateConfig(newCfg *config.Config) {
 	// This function is triggered from Frontend only, so not syncing!!
 	owo.CnfLock.Lock()
