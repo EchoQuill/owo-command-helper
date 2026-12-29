@@ -1,1 +1,0 @@
-import{b9 as o,c as n,i as c,u as l}from"./Bkt-cXcE.js";function u(e){throw new Error("https://svelte.dev/e/lifecycle_outside_component")}function s(e){n===null&&u(),o&&n.l!==null?a(n).m.push(e):c(()=>{const t=l(e);if(typeof t=="function")return t})}function a(e){var t=e.l;return t.u??={a:[],b:[],m:[]}}export{s as o};

@@ -4,4 +4,5 @@ bin
 frontend/dist
 frontend/node_modules
 frontend/bindings
+frontend/.svelte-kit
 build/ios/xcode/wails-path.env
