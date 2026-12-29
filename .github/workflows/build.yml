@@ -24,9 +24,9 @@ jobs:
           - os: windows-latest
             wails_os: windows
             ext: '.exe'
-          - os: macos-latest
-            wails_os: darwin
-            ext: ''
+          #- os: macos-latest
+          #  wails_os: darwin
+          #  ext: ''
 
     steps:
       - uses: actions/checkout@v4
