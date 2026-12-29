@@ -6,7 +6,8 @@
         PanelLeftClose,
         SunMedium,
         Moon,
-        BookOpen
+        BookOpen,
+        Logs
     } from "lucide-svelte";
     import { page } from "$app/state";
     import { onMount } from "svelte";
@@ -28,6 +29,7 @@
     const routes = [
         { path: "#/", label: "Settings", icon: Settings },
         { path: "#/about", label: "About", icon: BookOpen },
+        { path: "#/logs", label: "Logs", icon: Logs},
     ];
 
     // Reactive active route based on the URL hash

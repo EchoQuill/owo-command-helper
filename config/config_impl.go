@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"github.com/EchoQuill/owo-command-helper/utils"
 )
 
 func configPath() (string, error) {
@@ -35,7 +37,8 @@ func FetchConfig() (*Config, error) {
 		if err := Save(cnf); err != nil {
 			return nil, err
 		}
-		fmt.Printf("Created new configuration at %s", path)
+		utils.Log(utils.Info, "FetchConfig", fmt.Sprintf("Created new configuration at %s", path))
+
 		return &cnf, nil
 	}
 	if err != nil {

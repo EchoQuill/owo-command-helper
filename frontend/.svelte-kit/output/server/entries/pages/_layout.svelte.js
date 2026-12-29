@@ -1,4 +1,4 @@
-import { s as sanitize_props, a as spread_props, b as slot, c as attr, e as escape_html, f as ensure_array_like, h as attr_class, g as derived } from "../../chunks/index.js";
+import { s as sanitize_props, a as spread_props, b as slot, c as attr, e as escape_html, f as ensure_array_like, i as attr_class, g as derived } from "../../chunks/index.js";
 import { p as page } from "../../chunks/index2.js";
 import { I as Icon, c as cnf, S as Settings } from "../../chunks/settings.js";
 function Book_open($$renderer, $$props) {
@@ -21,6 +21,44 @@ function Book_open($$renderer, $$props) {
        * @description Lucide SVG icon component, renders SVG Element with children.
        *
        * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTIgN3YxNCIgLz4KICA8cGF0aCBkPSJNMyAxOGExIDEgMCAwIDEtMS0xVjRhMSAxIDAgMCAxIDEtMWg1YTQgNCAwIDAgMSA0IDQgNCA0IDAgMCAxIDQtNGg1YTEgMSAwIDAgMSAxIDF2MTNhMSAxIDAgMCAxLTEgMWgtNmEzIDMgMCAwIDAtMyAzIDMgMyAwIDAgMC0zLTN6IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/book-open
+       * @see https://lucide.dev/guide/packages/lucide-svelte - Documentation
+       *
+       * @param {Object} props - Lucide icons props and any valid SVG attribute
+       * @returns {FunctionalComponent} Svelte component
+       *
+       */
+      iconNode,
+      children: ($$renderer2) => {
+        $$renderer2.push(`<!--[-->`);
+        slot($$renderer2, $$props, "default", {});
+        $$renderer2.push(`<!--]-->`);
+      },
+      $$slots: { default: true }
+    }
+  ]));
+}
+function Logs($$renderer, $$props) {
+  const $$sanitized_props = sanitize_props($$props);
+  const iconNode = [
+    ["path", { "d": "M3 5h1" }],
+    ["path", { "d": "M3 12h1" }],
+    ["path", { "d": "M3 19h1" }],
+    ["path", { "d": "M8 5h1" }],
+    ["path", { "d": "M8 12h1" }],
+    ["path", { "d": "M8 19h1" }],
+    ["path", { "d": "M13 5h8" }],
+    ["path", { "d": "M13 12h8" }],
+    ["path", { "d": "M13 19h8" }]
+  ];
+  Icon($$renderer, spread_props([
+    { name: "logs" },
+    $$sanitized_props,
+    {
+      /**
+       * @component @name Logs
+       * @description Lucide SVG icon component, renders SVG Element with children.
+       *
+       * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMyA1aDEiIC8+CiAgPHBhdGggZD0iTTMgMTJoMSIgLz4KICA8cGF0aCBkPSJNMyAxOWgxIiAvPgogIDxwYXRoIGQ9Ik04IDVoMSIgLz4KICA8cGF0aCBkPSJNOCAxMmgxIiAvPgogIDxwYXRoIGQ9Ik04IDE5aDEiIC8+CiAgPHBhdGggZD0iTTEzIDVoOCIgLz4KICA8cGF0aCBkPSJNMTMgMTJoOCIgLz4KICA8cGF0aCBkPSJNMTMgMTloOCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/logs
        * @see https://lucide.dev/guide/packages/lucide-svelte - Documentation
        *
        * @param {Object} props - Lucide icons props and any valid SVG attribute
@@ -152,7 +190,8 @@ function _layout($$renderer, $$props) {
     let sidebarOpen = false;
     const routes = [
       { path: "#/", label: "Settings", icon: Settings },
-      { path: "#/about", label: "About", icon: Book_open }
+      { path: "#/about", label: "About", icon: Book_open },
+      { path: "#/logs", label: "Logs", icon: Logs }
     ];
     let currentRoute = derived(() => page.url.hash || "#/");
     function isActive(path, current) {
@@ -169,7 +208,7 @@ function _layout($$renderer, $$props) {
     Sun_medium($$renderer2, { class: "swap-on" });
     $$renderer2.push(`<!----> `);
     Moon($$renderer2, { class: "swap-off" });
-    $$renderer2.push(`<!----></label></header> <main class="flex-1 overflow-y-auto p-4 md:p-6">`);
+    $$renderer2.push(`<!----></label></header> <main class="flex-1 overflow-y-auto pt-6 pr-6 pl-6">`);
     children($$renderer2);
     $$renderer2.push(`<!----></main></div> <aside class="drawer-side is-drawer-close:overflow-visible z-50"><label for="app-sidebar" aria-label="Close sidebar" class="drawer-overlay"></label> <div class="bg-base-200 border-base-300 is-drawer-close:w-14 is-drawer-open:w-52 flex min-h-full flex-col border-r transition-[width] duration-200 ease-out"><div class="border-base-300 is-drawer-close:justify-center is-drawer-close:px-0 flex h-12 shrink-0 items-center gap-2.5 border-b px-3 select-none"><img${attr("src", logo)} alt="OwO-Command-Helper logo" draggable="false" class="size-8 shrink-0 rounded-lg object-contain"/> <span class="is-drawer-close:hidden truncate text-sm font-semibold tracking-tight whitespace-nowrap">OwO Helper</span></div> <nav class="flex flex-1 flex-col gap-1 p-2" aria-label="Main navigation"><!--[-->`);
     const each_array = ensure_array_like(routes);

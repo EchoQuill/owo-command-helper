@@ -37,6 +37,7 @@ func (owo *OwOService) SetTheme(isDark bool) {
 }
 
 func (owo *OwOService) Start() {
+	utils.Log(utils.Info, "StartUp", "Starting up OwO-Command-Handler! :>")
 	// Fetch Config to ensure updated
 	// This also gets called from frontend once, however safe to call once anyways
 	owo.FetchConfig()
@@ -85,7 +86,7 @@ func (owo *OwOService) UpdateConfig(newCfg *config.Config) {
 	}
 
 	if err := config.Save(*owo.Config); err != nil {
-		fmt.Printf("save config failed: %v\n", err)
+		utils.Log(utils.Error, "FetchConfig", fmt.Sprintf("save config failed: %v\n", err))
 	}
 
 }
@@ -99,7 +100,7 @@ func (owo *OwOService) FetchConfig() config.Config {
 		var err error
 		owo.Config, err = config.FetchConfig()
 		if err != nil {
-			fmt.Printf("fetch config failed: %v\n. Starting with default config", err)
+			utils.Log(utils.Error, "FetchConfig", fmt.Sprintf("fetch config failed: %v\n. Starting with default config", err))
 			def := config.DefaultConfig()
 			owo.Config = &def
 		}

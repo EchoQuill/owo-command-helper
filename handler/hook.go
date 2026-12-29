@@ -74,17 +74,17 @@ func (h *Hook) revokeHotKey() {
 	}
 
 	if err := h.hk.Unregister(); err != nil {
-		fmt.Println("failed to unregister hotkey:", err)
+		utils.Log(utils.Error, "HotKey", fmt.Sprintf("failed to unregister hotkey:", err))
 	}
 	h.hk = nil
 }
 
 func (h *Hook) checkChange() {
 	if !slices.Equal(h.hotkeySnapshot, h.Config.Hotkey) {
-		fmt.Println("hotkey change detected")
+		utils.Log(utils.Info, "HotKey", "hotkey change detected")
 		h.hotkeySnapshot = slices.Clone(h.Config.Hotkey)
 		if err := h.RegisterHotKey(); err != nil {
-			fmt.Println("failed to register hotkey:", err)
+			utils.Log(utils.Error, "HotKey", fmt.Sprintf("failed to register hotkey:", err))
 		}
 	}
 }
@@ -136,11 +136,12 @@ func (h *Hook) listenForPress(hk *hotkey.Hotkey) {
 		if h.Config.Enabled {
 			cmd := h.Instance.GetHeldCommand()
 			if cmd == nil {
+				utils.Log(utils.Info, "Hotkey", "No Commands with finished cooldowns available yet.")
 				continue
 			}
 
 			if err := h.pasteText(cmd.CmdName); err != nil {
-				fmt.Println("[HK] paste failed:", err)
+				utils.Log(utils.Error, "HotKey", fmt.Sprintf("paste failed:", err))
 			}
 		}
 	}
@@ -166,6 +167,7 @@ func (h *Hook) pasteText(text string) error {
 		return err
 	}
 	h.kb.Clear()
+	utils.Log(utils.Info, "Hotkey", fmt.Sprintf("Send command %s", text))
 
 	// 4. Give Discord time to read the clipboard before restoring old text
 	time.Sleep(300 * time.Millisecond)

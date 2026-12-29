@@ -1,5 +1,5 @@
 import { Create, Call, Events } from "@wailsio/runtime";
-import { s as sanitize_props, a7 as rest_props, a8 as fallback, a9 as attributes, aa as clsx, f as ensure_array_like, ab as element, b as slot, d as bind_props, a as spread_props } from "./index.js";
+import { s as sanitize_props, aQ as rest_props, aR as fallback, aS as attributes, aT as clsx, f as ensure_array_like, aU as element, b as slot, d as bind_props, a as spread_props } from "./index.js";
 class CommandItem {
   /**
    * Creates a new CommandItem instance.

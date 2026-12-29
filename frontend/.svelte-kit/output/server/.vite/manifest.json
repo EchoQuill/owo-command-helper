@@ -10,6 +10,10 @@
       "_internal.js"
     ]
   },
+  "_equality.js": {
+    "file": "chunks/equality.js",
+    "name": "equality"
+  },
   "_exports.js": {
     "file": "chunks/exports.js",
     "name": "exports"
@@ -28,6 +32,14 @@
       "_utils2.js"
     ]
   },
+  "_index3.js": {
+    "file": "chunks/index3.js",
+    "name": "index",
+    "imports": [
+      "_index.js",
+      "_equality.js"
+    ]
+  },
   "_internal.js": {
     "file": "chunks/internal.js",
     "name": "internal",
@@ -40,7 +52,8 @@
     "file": "chunks/root.js",
     "name": "root",
     "imports": [
-      "_index.js"
+      "_index.js",
+      "_equality.js"
     ]
   },
   "_server.js": {
@@ -92,11 +105,11 @@
     "isEntry": true,
     "imports": [
       "_utils.js",
-      "_root.js",
+      "_index.js",
       "_server.js",
       "_exports.js",
       "_utils2.js",
-      "_index.js",
+      "_index3.js",
       "_internal.js"
     ]
   },
@@ -127,6 +140,16 @@
     "src": "src/routes/(pages)/about/+page.svelte",
     "isEntry": true
   },
+  "src/routes/(pages)/logs/+page.svelte": {
+    "file": "entries/pages/(pages)/logs/_page.svelte.js",
+    "name": "entries/pages/(pages)/logs/_page.svelte",
+    "src": "src/routes/(pages)/logs/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_index.js",
+      "_index3.js"
+    ]
+  },
   "src/routes/+layout.svelte": {
     "file": "entries/pages/_layout.svelte.js",
     "name": "entries/pages/_layout.svelte",
@@ -138,7 +161,7 @@
       "_settings.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.DArZ4u9b.css"
+      "_app/immutable/assets/_layout.yo28lsKK.css"
     ],
     "assets": [
       "_app/immutable/assets/new.DLpEW9OM.png"
