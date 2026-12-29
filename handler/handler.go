@@ -56,23 +56,20 @@ func (in *Instance) StartCommands() {
 	heap.Init(in.PriorityQueue)
 	// Start loop
 	for {
-		// We wait till enabled, or we pause if enabled
-		// TASK: MOVE THIS TO HOTKEY - IMPORTANT!
-		if in.Config.Enabled {
-			in.Lock.Lock()
-			if in.PriorityQueue.Len() > 0 {
-				cmd := heap.Pop(in.PriorityQueue).(*Command)
-				cd, enabled := in.Config.GetCommand(cmd.CmdId)
-				if enabled && cd > 0 {
-					in.Lock.Unlock()
-					in.SendAndMonitorCommand(cmd)
-				} else {
-					inQueue[cmd.CmdId] = false
-					in.Lock.Unlock()
-				}
+
+		in.Lock.Lock()
+		if in.PriorityQueue.Len() > 0 {
+			cmd := heap.Pop(in.PriorityQueue).(*Command)
+			cd, enabled := in.Config.GetCommand(cmd.CmdId)
+			if enabled && cd > 0 {
+				in.Lock.Unlock()
+				in.SendAndMonitorCommand(cmd)
 			} else {
+				inQueue[cmd.CmdId] = false
 				in.Lock.Unlock()
 			}
+		} else {
+			in.Lock.Unlock()
 		}
 
 		// initiate commands:

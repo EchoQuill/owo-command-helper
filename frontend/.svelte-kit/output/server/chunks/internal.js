@@ -103,7 +103,7 @@ const options = {
     app: ({ head, body, assets, nonce, env }) => '<!doctype html>\n<style>\n    body {\n        background: transparent !important;\n    }\n    body > div {\n        background: rgba(\n            27,\n            38,\n            54,\n            0.6\n        ); /* match your BackgroundColour alpha */\n    }\n</style>\n<html lang="en">\n    <head>\n        <meta charset="utf-8" />\n        <meta name="viewport" content="width=device-width, initial-scale=1" />\n        ' + head + '\n    </head>\n    <body data-sveltekit-preload-data="hover">\n        <!--Svelete thingy injects code into here, cool.-->\n        <div style="display: contents">' + body + "</div>\n    </body>\n</html>\n",
     error
   },
-  version_hash: "1sxk8jd"
+  version_hash: "youed3"
 };
 async function get_hooks() {
   let handle;

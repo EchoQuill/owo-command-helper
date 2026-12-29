@@ -81,6 +81,7 @@ func (h *Hook) revokeHotKey() {
 
 func (h *Hook) checkChange() {
 	if !slices.Equal(h.hotkeySnapshot, h.Config.Hotkey) {
+		fmt.Println("hotkey change detected")
 		h.hotkeySnapshot = slices.Clone(h.Config.Hotkey)
 		if err := h.RegisterHotKey(); err != nil {
 			fmt.Println("failed to register hotkey:", err)
@@ -116,24 +117,6 @@ func (h *Hook) Initialise() error {
 	return nil
 }
 
-/*func (h *Hook) listenForPress(hk *hotkey.Hotkey) {
-	for {
-		_, ok := <-hk.Keydown()
-		if !ok {
-			return
-		}
-
-		cmd := h.Instance.GetHeldCommand()
-		if cmd == nil {
-			continue
-		}
-
-		if err := h.pasteText(cmd.CmdName); err != nil {
-			fmt.Println("paste failed:", err)
-		}
-	}
-}*/
-
 func (h *Hook) watchHotKeyChange() {
 	// This listens to hot key changes every 200ms
 	for {
@@ -150,13 +133,15 @@ func (h *Hook) listenForPress(hk *hotkey.Hotkey) {
 			return
 		}
 
-		cmd := h.Instance.GetHeldCommand()
-		if cmd == nil {
-			continue
-		}
+		if h.Config.Enabled {
+			cmd := h.Instance.GetHeldCommand()
+			if cmd == nil {
+				continue
+			}
 
-		if err := h.pasteText(cmd.CmdName); err != nil {
-			fmt.Println("[HK] paste failed:", err)
+			if err := h.pasteText(cmd.CmdName); err != nil {
+				fmt.Println("[HK] paste failed:", err)
+			}
 		}
 	}
 }

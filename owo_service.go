@@ -74,32 +74,40 @@ func (d *OwOService) UpdateConfig(newCfg *config.Config) {
 	defer d.CnfLock.Unlock()
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	d.Config = newCfg
+	if d.Config == nil {
+		d.Config = newCfg
+	} else {
+		// I am confused why I have to do this, coming from python :(
+		// a note for me: check this again and figure out how pointers/addresses work in go again
+		*d.Config = *newCfg
+	}
 
-	config.Save(*d.Config)
+	if err := config.Save(*d.Config); err != nil {
+		fmt.Printf("save config failed: %v\n", err)
+	}
 
 }
 
-func (d *OwOService) FetchConfig() config.Config {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.Config == nil {
+func (owo *OwOService) FetchConfig() config.Config {
+	owo.mu.Lock()
+	defer owo.mu.Unlock()
+	if owo.Config == nil {
 		var err error
-		d.Config, err = config.FetchConfig()
+		owo.Config, err = config.FetchConfig()
 		if err != nil {
 			fmt.Printf("fetch config failed: %v\n. Starting with default config", err)
 			def := config.DefaultConfig()
-			d.Config = &def
+			owo.Config = &def
 		}
-		return *d.Config
+		return *owo.Config
 	}
 
-	return *d.Config
+	return *owo.Config
 }
 
-func (d *OwOService) SyncConfig() {
+func (owo *OwOService) SyncConfig() {
 	// Un-implemented, implement later
 	// We currently do not update config locally
 	// However it would be good to consider future
-	application.Get().Event.Emit("configUpdate", d.Config)
+	application.Get().Event.Emit("configUpdate", owo.Config)
 }
