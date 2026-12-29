@@ -30,6 +30,8 @@ func (owo *OwOService) SetTheme(isDark bool) {
 	// Only two valid themes: `Light` and `Dark`
 	owo.mu.Lock()
 	defer owo.mu.Unlock()
+	owo.CnfLock.Lock()
+	defer owo.CnfLock.Unlock()
 
 	owo.Config.SetTheme(isDark)
 }
@@ -68,21 +70,21 @@ func (owo *OwOService) GetKeyMap() []string {
 	return utils.OneKeyOnly
 }
 
-func (d *OwOService) UpdateConfig(newCfg *config.Config) {
+func (owo *OwOService) UpdateConfig(newCfg *config.Config) {
 	// This function is triggered from Frontend only, so not syncing!!
-	d.CnfLock.Lock()
-	defer d.CnfLock.Unlock()
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.Config == nil {
-		d.Config = newCfg
+	owo.CnfLock.Lock()
+	defer owo.CnfLock.Unlock()
+	owo.mu.Lock()
+	defer owo.mu.Unlock()
+	if owo.Config == nil {
+		owo.Config = newCfg
 	} else {
 		// I am confused why I have to do this, coming from python :(
 		// a note for me: check this again and figure out how pointers/addresses work in go again
-		*d.Config = *newCfg
+		*owo.Config = *newCfg
 	}
 
-	if err := config.Save(*d.Config); err != nil {
+	if err := config.Save(*owo.Config); err != nil {
 		fmt.Printf("save config failed: %v\n", err)
 	}
 
@@ -91,6 +93,8 @@ func (d *OwOService) UpdateConfig(newCfg *config.Config) {
 func (owo *OwOService) FetchConfig() config.Config {
 	owo.mu.Lock()
 	defer owo.mu.Unlock()
+	owo.CnfLock.Lock()
+	defer owo.CnfLock.Unlock()
 	if owo.Config == nil {
 		var err error
 		owo.Config, err = config.FetchConfig()
